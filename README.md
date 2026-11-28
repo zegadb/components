@@ -122,7 +122,11 @@ the card (Ava: ECCC's line), never with an "edit" link.
 **Packaging (APS 10):** hosts install the package from a registry by version.
 Until it is on npm they vendor the exact `npm pack` tarball
 (`node tools/pack.mjs <dir>` prints its sha256, integrity and commit; packing
-is reproducible) and depend on it with `file:` plus a drift test. **Needs
+is reproducible) and depend on it with `file:` plus a drift test. A host that
+draws the body's muscles or nerves also vendors the share-alike layers as their
+own tarball, `node tools/pack.mjs <dir> body-za` (`@zegadb/components-body-za`,
+CC BY-SA 4.0, its own LICENSE and NOTICE), and serves its files beside the
+body's own meshes. **Needs
 Sami: npm publishing for @zegadb/components (release env).**
 
 ## Illustrated surfaces (anatomy, sports): how they fit
