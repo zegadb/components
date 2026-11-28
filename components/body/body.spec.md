@@ -291,6 +291,7 @@ label off the picture. It also runs the body's runtime checks:
 | [web/whole-man-phone.json](web/whole-man-phone.json), [woman](web/whole-woman-phone.json), [boy](web/whole-boy-phone.json), [girl](web/whole-girl-phone.json) | each whole body with the liver lit (`frame: body`): the four bodies' proportions side by side | default |
 | [web/girl-liver.json](web/girl-liver.json), [phone](web/girl-liver-phone.json) | a child's liver (relatively larger), the bladder risen, the child's credit | default |
 | [web/girl-bones-front.json](web/girl-bones-front.json), [side](web/girl-bones-side.json) | the girl's skeleton inside her outline, front and side; cartilage at the seams and plates | default |
+| [web/gallbladder-phone.json](web/gallbladder-phone.json) | a still on the liver with the gallbladder related, in a phone's chat bubble (318 pt): labels wrap between words only, never inside one, even in text that wraps anywhere | default |
 | [web/twelve-phone.json](web/twelve-phone.json) | twelve highlights on a phone: the labels fall back instead of overflowing | default |
 | [web/muscles-man-front.json](web/muscles-man-front.json), [back, phone](web/muscles-man-back-phone.json) | the muscles layer over the man, front and back | default |
 | [web/nerves-woman.json](web/nerves-woman.json), [phone](web/nerves-woman-phone.json) | the nerves layer over the woman | default |
