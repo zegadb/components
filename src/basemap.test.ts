@@ -191,7 +191,7 @@ test("satellite over Canada's cities: the aerial overlay is ava's tiles host's, 
   assert.equal(opacity(13), 1);
   assert.equal(opacity(18), 1);
   // Where the map may go closer: the overlay's limit and its coverage, for setMapType.
-  assert.deepEqual((s.metadata as Record<string, unknown>)[IMAGERY_OVERLAY_CAP], { maxViewZoom: 19, z: 13, cap: AERIAL_CANADA.coverage.cap });
+  assert.deepEqual((s.metadata as Record<string, unknown>)[IMAGERY_OVERLAY_CAP], { maxViewZoom: 19, z: 15, cap: AERIAL_CANADA.coverage.cap });
   assert.equal((s.metadata as Record<string, unknown>)[IMAGERY_MAX_ZOOM], 13, "elsewhere the ESA cap holds");
   assert.deepEqual(validateStyleMin(s as never), [], "valid MapLibre");
   // Every URL is still the one origin a host's CSP allows.

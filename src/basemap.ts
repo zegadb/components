@@ -74,7 +74,7 @@ export function withImagery(style: StyleSpecification, i: Imagery, mapType: MapT
     metadata: {
       ...(style.metadata as object | undefined),
       [IMAGERY_MAX_ZOOM]: i.maxViewZoom,
-      ...(i.overlay ? { [IMAGERY_OVERLAY_CAP]: { maxViewZoom: i.overlay.maxViewZoom, z: i.overlay.coverage.z, cap: i.overlay.coverage.cap } satisfies OverlayCap } : {}),
+      ...(i.overlay ? { [IMAGERY_OVERLAY_CAP]: { maxViewZoom: i.overlay.maxViewZoom, z: i.overlay.coverage.capZ, cap: i.overlay.coverage.cap } satisfies OverlayCap } : {}),
     },
     sources: {
       ...style.sources,

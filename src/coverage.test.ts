@@ -35,6 +35,11 @@ test("the zoom cap lifts to z19 over the aerial photographs, and only there", ()
   }
   // No usable open imagery there (survey: Calgary, Halifax; Gatineau's 2024 set has no licence page).
   for (const at of [CALGARY, HALIFAX, GATINEAU] as const) assert.equal(imageryCapAt(AVA_IMAGERY, at[0], at[1]), 13, `at ${at}`);
+  // At the photographs' edge the cap is read on a finer grid (z15, three quarters covered): north of
+  // Toronto (King), where the view's centre is ESA imagery a few hundred metres past the edge, the
+  // map stays at z13 instead of zooming into blur (Toronto shots, 28 Nov).
+  assert.equal(AERIAL_CANADA.coverage.capZ, 15);
+  assert.equal(imageryCapAt(AVA_IMAGERY, -79.6509, 43.927), 13);
   // The ESA imagery alone: z13 everywhere.
   assert.equal(imageryCapAt(ESA_WORLDCOVER_2021, ...CN_TOWER), 13);
 });

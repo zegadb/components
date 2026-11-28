@@ -79,7 +79,7 @@ function fakeMap({ interactive = true, basemap = true, imagery = false, overlay 
   /** The reader moving the map to a place and zoom (as far as MapLibre lets it: its max zoom), then the move ending. */
   const move = (center: readonly [number, number], zoom: number) => { camera.center = [center[0], center[1]]; camera.zoom = Math.min(zoom, camera.maxZoom); settle(); };
   const map = {
-    getStyle: () => ({ ...style, layers: [...layers], ...(imagery ? { metadata: { [IMAGERY_MAX_ZOOM]: ESA_WORLDCOVER_2021.maxViewZoom, ...(overlay ? { [IMAGERY_OVERLAY_CAP]: { maxViewZoom: AERIAL_CANADA.maxViewZoom, z: AERIAL_CANADA.coverage.z, cap: AERIAL_CANADA.coverage.cap } } : {}) } } : {}) }),
+    getStyle: () => ({ ...style, layers: [...layers], ...(imagery ? { metadata: { [IMAGERY_MAX_ZOOM]: ESA_WORLDCOVER_2021.maxViewZoom, ...(overlay ? { [IMAGERY_OVERLAY_CAP]: { maxViewZoom: AERIAL_CANADA.maxViewZoom, z: AERIAL_CANADA.coverage.capZ, cap: AERIAL_CANADA.coverage.cap } } : {}) } } : {}) }),
     ...(overlay ? {
       getCenter: () => ({ lng: camera.center[0], lat: camera.center[1] }),
       // The view's bounds: a 640 x 400 map at the camera's zoom.

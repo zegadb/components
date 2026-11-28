@@ -10,7 +10,9 @@ export interface OverlayCoverage {
   z: number;
   /** Per credit: the grid tiles where imagery under that credit is seen, as runs ("y:x0+n,x0+n;y:…"). */
   sources: Readonly<Record<string, string>>;
-  /** The grid tiles the overlay covers at least half of: the map may go to its maxViewZoom there. */
+  /** The zoom cap's grid: finer than z, so the cap lifts only where the photographs are. */
+  capZ: number;
+  /** The capZ grid tiles the overlay covers at least three quarters of: the map may go to its maxViewZoom there. */
   cap: string;
   /** The grid tiles the overlay covers whole (inside its feather): nothing of the base shows there. */
   full: string;
@@ -77,7 +79,7 @@ function tilesIn(z: number, b: ImageryView["bounds"]): [number, number][] | null
 export function imageryCapAt(imagery: Pick<Imagery, "maxViewZoom" | "overlay">, lon: number, lat: number): number {
   const o = imagery.overlay;
   if (!o) return imagery.maxViewZoom;
-  const [x, y] = tileAt(o.coverage.z, lon, lat);
+  const [x, y] = tileAt(o.coverage.capZ, lon, lat);
   return hasTile(o.coverage.cap, x, y) ? o.maxViewZoom : imagery.maxViewZoom;
 }
 
