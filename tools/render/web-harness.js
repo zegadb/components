@@ -24,6 +24,15 @@ async function main() {
   document.body.style.background = t.ground;
   stage.dataset.zcHost = fixture.host;
   stage.style.width = `${fixture.size.width}px`;
+  // A body is drawn as a chat host draws it: inside text that wraps anywhere, under a border-box
+  // reset (Ava's bubble does both), so a label that would break inside a word does here too (the
+  // smoke check in web.mjs catches it).
+  if (spec.component === 'body') {
+    stage.style.overflowWrap = 'anywhere';
+    const host = document.createElement('style');
+    host.textContent = '#stage, #stage * { box-sizing: border-box; }';
+    document.head.appendChild(host);
+  }
   await document.fonts.load(`12px ${t.font.ui}`);
   await document.fonts.load(`600 12px ${t.font.ui}`);
   await document.fonts.load(`300 12px ${t.font.ui}`);

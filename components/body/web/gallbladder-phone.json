@@ -1,0 +1,14 @@
+{
+  "$schema": "../../../schemas/web-fixture.schema.json",
+  "fixture": 2,
+  "component": "body",
+  "title": "The liver and the gallbladder, in a phone's chat bubble",
+  "description": "A still on the liver with the gallbladder related and a note, in the 318-point column of Ava's reply bubble on a 390-point phone. The labels wrap between words only: \"Gallbladder\" stays whole (zegadb/components#20).",
+  "host": "ava",
+  "size": { "width": 318 },
+  "scale": 2,
+  "spec": {
+    "component": "body",
+    "data": { "highlight": [{ "region": "liver" }, { "region": "gallbladder", "role": "related", "note": "stores bile" }] }
+  }
+}

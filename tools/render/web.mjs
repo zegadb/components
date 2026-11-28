@@ -225,6 +225,18 @@ export async function smoke(page, png, fixture, mode) {
       const r = el.getBoundingClientRect();
       if (r.left < stage.left - 1 || r.right > stage.right + 1 || r.top < stage.top - 1 || r.bottom > stage.bottom + 1) return `a label is off the stage (${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}×${Math.round(r.height)})`;
     }
+    // Labels wrap between words only: every word of a visible label is on one line.
+    for (const el of document.querySelectorAll('.zc-body-label:not([hidden]), .zc-body-key:not([hidden])')) {
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+        for (const m of node.data.matchAll(/\S+/g)) {
+          const range = document.createRange();
+          range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
+          const tops = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)));
+          if (tops.size > 1) return `a label breaks inside the word "${m[0]}"`;
+        }
+      }
+    }
     for (const el of document.querySelectorAll('.zc-body-lines circle')) if (el.getAttribute('visibility') !== 'hidden' && [el.getAttribute('cx'), el.getAttribute('cy')].some((v) => !Number.isFinite(Number(v)))) return 'a leader has no position';
     return null;
   }, { png: png.toString('base64'), roles, mode, host: fixture.host });
