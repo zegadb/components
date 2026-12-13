@@ -30,12 +30,14 @@ export function attachHover(svg: SVGSVGElement, hover: Hover, theme: Theme, loca
   const tip = doc.createElement("div");
   tip.setAttribute("role", "status");
   tip.setAttribute("aria-live", "polite");
+  const squircle = Boolean(doc.defaultView?.CSS?.supports?.("corner-shape", "squircle"));
   Object.assign(tip.style, {
     position: "absolute", top: "0", left: "0", pointerEvents: "none", visibility: "hidden", zIndex: "3",
-    background: theme.panel, color: theme.ink, border: `1px solid ${theme.rule}`, borderRadius: "8px",
+    background: theme.panel, color: theme.ink, border: `1px solid ${theme.rule}`, borderRadius: squircle ? "12px" : "8px",
     padding: "6px 9px", font: `12px/1.35 ${theme.font.ui}`, whiteSpace: "nowrap", boxShadow: theme.mode === "dark" ? "0 2px 10px rgba(0,0,0,.4)" : "0 2px 10px rgba(20,15,50,.12)",
     fontVariantNumeric: "tabular-nums",
   });
+  if (squircle) tip.style.setProperty("corner-shape", "squircle");
   host.appendChild(tip);
   let dots: SVGCircleElement[] = [];
   let at = -1;
