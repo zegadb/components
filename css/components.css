@@ -139,3 +139,13 @@
 .zc-body-controls button + button { border-top: 1px solid var(--zc-rule); }
 .zc-body-controls button:hover { background: var(--zc-rule); }
 .zc-body-controls button:focus-visible { outline: 2px solid var(--zc-accent); outline-offset: -2px; }
+
+/* Squircles instead of circular rounded rectangles where CSS Borders 4 is supported.
+   Rectangular radii scale 1.5x inside @supports so the superellipse curve matches the
+   circular fallback's visual softness. True circles (50%), full pills (.zc-legend-bar,
+   compact .zc-imagery-credit) and the 8 px pain-square swatch stay untouched. */
+@supports (corner-shape: squircle) {
+  .zc-legend, .zc-view-toggle, .zc-map-type-toggle, .zc-imagery-cap-note,
+  .zc-body-label, .zc-body-key, .zc-body-controls { corner-shape: squircle; border-radius: 9px; }
+  .zc-imagery-cap-note-map, .zc-imagery-credit:not([data-compact="true"]) { corner-shape: squircle; border-radius: 6px; }
+}
